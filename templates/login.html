@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>𝗗𝗘𝗩 𝗦𝗛𝗔𝗪𝗢𝗡 — Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+:root{
+  --bg:#060606;--card:#0e0e0e;--line:#1a1a1a;--line2:#262626;
+  --gold:#f5c542;--gold2:#fbbf24;--violet:#8b5cf6;--pink:#ec4899;
+  --text:#f3f4f6;--dim:#888;--muted:#555;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100vh;background:var(--bg);color:var(--text)}
+body{display:flex;align-items:center;justify-content:center;padding:24px 16px;position:relative;overflow-x:hidden}
+
+body::before{content:"";position:fixed;top:-200px;left:50%;transform:translateX(-50%);width:640px;height:640px;
+  background:radial-gradient(circle,rgba(139,92,246,.12),transparent 70%);pointer-events:none;z-index:0}
+
+.wrap{position:relative;z-index:1;width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center}
+
+/* Brand */
+.brand-ic{width:76px;height:76px;border-radius:20px;background:#0c0d0a;border:1px solid rgba(255,251,244,.38);display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 14px 40px rgba(0,0,0,.6),0 0 26px rgba(216,207,188,.16);overflow:hidden;flex:0 0 auto}
+.brand-ic img{width:100%;height:100%;object-fit:contain;display:block}
+.brand-name{font-family:Orbitron,sans-serif;font-size:24px;font-weight:900;letter-spacing:1.8px;color:#fff;margin-bottom:4px;text-align:center}
+.brand-sub{font-size:10px;font-weight:800;letter-spacing:3px;color:var(--dim);text-transform:uppercase;margin-bottom:26px}
+
+/* Card */
+.card{width:100%;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 22px 26px;box-shadow:0 30px 90px rgba(0,0,0,.85)}
+
+/* Mode tabs */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#070707;border:1px solid var(--line);border-radius:13px;padding:5px;margin-bottom:20px}
+.tab{padding:11px;border:0;background:transparent;color:var(--dim);font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;border-radius:9px;cursor:pointer;transition:.2s}
+.tab.active{background:linear-gradient(135deg,#8b5cf6,#6366f1);color:#fff;box-shadow:0 6px 20px rgba(139,92,246,.35)}
+
+/* Fields */
+.field{margin-bottom:14px}
+.field label{display:block;font-size:10px;font-weight:800;letter-spacing:1.2px;color:var(--dim);text-transform:uppercase;margin-bottom:7px}
+.inp-wrap{position:relative}
+.inp-wrap i{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px}
+.inp-wrap input{width:100%;padding:14px 16px 14px 44px;border-radius:12px;border:1px solid var(--line2);background:#080808;color:#fff;font-size:14px;outline:none;transition:.2s}
+.inp-wrap input:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,92,246,.15)}
+.inp-wrap input::placeholder{color:var(--muted)}
+
+.err{min-height:18px;font-size:12px;color:#f87171;text-align:center;margin:4px 0 12px;font-weight:700}
+
+.submit-btn{width:100%;padding:15px;border:0;border-radius:12px;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;font-size:13px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:.2s;box-shadow:0 12px 32px rgba(139,92,246,.35);display:flex;align-items:center;justify-content:center;gap:9px}
+.submit-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 16px 40px rgba(139,92,246,.5)}
+.submit-btn:disabled{opacity:.5;cursor:not-allowed}
+
+.foot{margin-top:20px;font-size:11px;color:var(--muted);text-align:center;line-height:1.6}
+.foot a{color:var(--gold);text-decoration:none;font-weight:700}
+.foot a:hover{text-decoration:underline}
+
+/* ===== PRO GLASSMORPHISM OVERRIDE (NO COLORS CHANGED) ===== */
+body::before{background:radial-gradient(ellipse at 50% 42%,rgba(86,84,73,.28),transparent 46%);width:100%;height:100%;top:0;left:0;transform:none}
+.card,.tabs,.inp-wrap input{
+  backdrop-filter:blur(22px) saturate(145%);
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+}
+.card{
+  background:linear-gradient(160deg,rgba(46,45,38,.78),rgba(21,22,17,.9));
+  border:1px solid rgba(255,251,244,.16);
+  box-shadow:0 30px 90px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,251,244,.16);
+}
+.tabs{
+  background:rgba(17,18,13,.84);
+  border:1px solid rgba(216,207,188,.16);
+}
+.tab.active{
+  background:linear-gradient(135deg,rgba(255,251,244,.9),rgba(216,207,188,.72));
+  color:#171811;
+  box-shadow:0 8px 22px rgba(216,207,188,.18);
+}
+.inp-wrap input{
+  background:rgba(17,18,13,.82);
+  border:1px solid rgba(216,207,188,.22);
+  color:#fffbf4;
+}
+.inp-wrap input:focus{border-color:#d8cfbc;box-shadow:0 0 0 3px rgba(216,207,188,.12)}
+.submit-btn{
+  background:linear-gradient(135deg,rgba(255,251,244,.9),rgba(216,207,188,.72));
+  color:#171811;
+  border:1px solid rgba(255,251,244,.75);
+  box-shadow:0 12px 32px rgba(216,207,188,.18);
+}
+.submit-btn:hover:not(:disabled){box-shadow:0 16px 40px rgba(160,165,138,.3)}
+
+/* ===== PRO PREMIUM OVERHAUL ===== */
+:root{
+  --warm-cream:#fffbf4;
+  --warm-stone:#d8cfbc;
+  --warm-moss:#a0a58a;
+  --warm-umber:#565449;
+  --warm-void:#11120d;
+}
+body{
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(86,84,73,.28),transparent 46%),
+    radial-gradient(circle at 14% 12%,rgba(255,251,244,.06),transparent 28%),
+    linear-gradient(180deg,#151611,#11120d 55%,#141510);
+  color:#fffbf4;
+}
+.wrap{
+  max-width:440px;
+  animation:loginRise .6s cubic-bezier(.2,.8,.2,1) both;
+}
+.brand-ic{
+  width:72px;height:72px;border-radius:20px;
+  border:1px solid rgba(255,251,244,.38);
+  background:#0c0d0a;
+  box-shadow:0 16px 42px rgba(0,0,0,.55),0 0 28px rgba(216,207,188,.18);
+}
+.brand-name{
+  font-size:22px;letter-spacing:2.4px;
+  background:linear-gradient(100deg,#fffbf4,#d8cfbc 58%,#a0a58a);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand-sub{
+  color:#c4c0b3;letter-spacing:2.4px;margin-bottom:24px;
+}
+.card{
+  position:relative;overflow:hidden;
+  padding:28px 25px;border-radius:24px;
+}
+.card:before{
+  content:"";position:absolute;inset:0 0 auto;height:2px;
+  background:linear-gradient(90deg,transparent,#565449,#d8cfbc,#fffbf4,transparent);
+  opacity:.85;
+}
+.card:after{
+  content:"";position:absolute;top:-70px;right:-70px;width:190px;height:190px;
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,251,244,.1),transparent 68%);
+}
+.tabs{
+  padding:5px;border-radius:14px;margin-bottom:22px;
+}
+.tab{
+  min-height:42px;border-radius:10px;
+  font-size:11px;letter-spacing:1.3px;
+  transition:transform .18s ease,background .2s ease,color .2s ease;
+}
+.tab:hover:not(.active){color:#fffbf4}
+.field{margin-bottom:15px}
+.field label{
+  color:#c4c0b3;letter-spacing:1.3px;margin-bottom:8px;
+}
+.inp-wrap i{
+  left:16px;color:#8f8d80;transition:color .2s ease;
+}
+.inp-wrap input{
+  min-height:48px;
+  padding:13px 46px 13px 45px;
+  border-radius:13px;
+  font-size:14px;
+}
+.inp-wrap:focus-within i{color:#fffbf4}
+.password-toggle{
+  position:absolute;right:9px;top:50%;transform:translateY(-50%);
+  width:34px;height:34px;border:0;border-radius:9px;
+  background:transparent;color:#c4c0b3;cursor:pointer;
+  display:grid;place-items:center;
+}
+.password-toggle:hover{background:rgba(216,207,188,.1);color:#fffbf4}
+.password-toggle i{position:static;transform:none;font-size:13px}
+.login-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin:2px 0 12px;color:#c4c0b3;font-size:11px;
+}
+.login-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 9px;border-radius:999px;
+  border:1px solid rgba(216,207,188,.18);
+  background:rgba(86,84,73,.28);
+  color:#e8e1d1;font-size:9px;font-weight:800;letter-spacing:.9px;
+}
+.login-pill i{color:#a0a58a}
+.err{
+  border-radius:10px;line-height:1.45;
+  color:#e2aaa0;
+}
+.err:not(:empty){
+  padding:9px 11px;
+  border:1px solid rgba(209,139,125,.28);
+  background:rgba(209,139,125,.08);
+}
+.submit-btn{
+  min-height:50px;border-radius:14px;
+  font-size:12.5px;letter-spacing:1.6px;
+}
+.foot{
+  margin-top:20px;color:#c4c0b3;font-size:11.5px;
+}
+.foot a{color:#fffbf4}
+@keyframes loginRise{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:480px){
+  body{padding:18px 14px}
+  .brand-ic{width:64px;height:64px;border-radius:18px;margin-bottom:13px}
+  .brand-name{font-size:20px}
+  .brand-sub{margin-bottom:20px}
+  .card{padding:23px 18px;border-radius:21px}
+  .inp-wrap input{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .wrap,.tab,.submit-btn{animation:none!important;transition:none!important}
+}
+
+/* Emblem Fix & Lock */
+img[src*="logo.png"], img[src*="guild-emblem"]{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  padding:0!important;
+  margin:0!important;
+  transform:none!important;
+  background:#0c0d0a!important;
+}
+.brand-ic{
+  overflow:hidden!important;
+  flex:0 0 auto!important;
+  aspect-ratio:1/1!important;
+  box-sizing:border-box!important;
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+    <div class="brand-ic"><img src="/assets/logo.png" alt="DEV SHAWON"></div>
+    <div class="brand-name">𝗗𝗘𝗩 𝗦𝗛𝗔𝗪𝗢𝗡</div>
+    <div class="brand-sub">GLORY AUTOMATION PANEL</div>
+
+    <div class="card">
+        <div class="tabs">
+            <button type="button" class="tab active" id="tab-login" onclick="setMode('login')">Sign In</button>
+            <button type="button" class="tab" id="tab-reg" onclick="setMode('register')">Register</button>
+        </div>
+
+        <form onsubmit="submitForm(event)">
+            <div class="field">
+                <label for="u">Username</label>
+                <div class="inp-wrap"><i class="fa-solid fa-user"></i>
+                    <input id="u" type="text" placeholder="Enter username" autocomplete="username" required>
+                </div>
+            </div>
+            <div class="field">
+                <label for="p">Password</label>
+                <div class="inp-wrap"><i class="fa-solid fa-lock"></i>
+                    <input id="p" type="password" placeholder="Enter password" autocomplete="current-password" required>
+                    <button class="password-toggle" id="pw-toggle" type="button" aria-label="Show password" aria-pressed="false"><i class="fa-solid fa-eye"></i></button>
+                </div>
+            </div>
+            <div class="login-meta"><span class="login-pill"><i class="fa-solid fa-shield-halved"></i> Session encrypted</span><span id="mode-note">Existing member access</span></div>
+            <div id="err" class="err" role="alert" aria-live="polite"></div>
+            <button type="submit" class="submit-btn" id="submit-btn">
+                <i class="fa-solid fa-arrow-right-to-bracket"></i> <span id="btn-text">Sign In</span>
+            </button>
+        </form>
+    </div>
+
+    <div class="foot">
+        Need credits or support? <a href="https://t.me/JIHADABIR" target="_blank">Contact @JIHADABIR</a>
+    </div>
+</div>
+
+<script>
+let mode = "login";
+
+function setMode(m){
+    mode = m;
+    document.getElementById("tab-login").classList.toggle("active", m === "login");
+    document.getElementById("tab-reg").classList.toggle("active", m === "register");
+    document.getElementById("btn-text").innerText = m === "login" ? "Sign In" : "Create Account";
+    document.getElementById("mode-note").innerText = m === "login" ? "Existing member access" : "Create a new panel account";
+    document.getElementById("p").autocomplete = m === "login" ? "current-password" : "new-password";
+    document.getElementById("err").innerText = "";
+}
+
+async function submitForm(e){
+    e.preventDefault();
+    const u = document.getElementById("u").value.trim();
+    const p = document.getElementById("p").value;
+    const err = document.getElementById("err");
+    const btn = document.getElementById("submit-btn");
+    err.innerText = "";
+    btn.disabled = true;
+    const ep = mode === "login" ? "/api/auth/login" : "/api/auth/register";
+    try{
+        const r = await fetch(ep, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({username:u, password:p})});
+        const d = await r.json();
+        if(d.ok){
+            location.href = d.redirect || (d.is_admin ? "/admin-panel" : "/dashboard");
+        } else {
+            err.innerText = d.error || "Failed";
+            btn.disabled = false;
+        }
+    }catch(ex){
+        err.innerText = "Network error";
+        btn.disabled = false;
+    }
+}
+
+document.getElementById("pw-toggle").addEventListener("click",()=>{
+    const password=document.getElementById("p"),button=document.getElementById("pw-toggle"),visible=password.type==="password";
+    password.type=visible?"text":"password";button.setAttribute("aria-pressed",String(visible));button.setAttribute("aria-label",visible?"Hide password":"Show password");button.innerHTML=visible?'<i class="fa-solid fa-eye-slash"></i>':'<i class="fa-solid fa-eye"></i>';
+});
+</script>
+</body>
+</html>
